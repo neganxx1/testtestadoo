@@ -4,7 +4,7 @@
   "regions": ["cdg1"],
   "installCommand": "npm install --no-audit --no-fund --ignore-scripts",
   "functions": {
-    "api/index.cjs": {
+    "api/index.js": {
       "maxDuration": 30,
       "memory": 1024
     }
@@ -41,7 +41,7 @@
     }
   ],
   "routes": [
-    { "src": "/api/(.*)", "dest": "/api/index.cjs" },
+    { "src": "/api/(.*)", "dest": "/api/index.js" },
     { "src": "/(.*)\\.cjs", "status": 404 },
     { "src": "/(.*)\\.md", "status": 404 },
     { "src": "/(.*)\\.sql", "status": 404 },

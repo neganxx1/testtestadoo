@@ -33,7 +33,7 @@ and Cloudflare; `.env` is ignored by Git.
 ## Deploy to Vercel
 
 The repository is ready to import as a Vercel project. Nothing is compiled: the
-front end is static, `api/index.cjs` is the only serverless function, and every
+front end is static, `api/index.js` is the only serverless function, and every
 icon is an inline SVG in `index.html` (no image requests, no CDN).
 
 ### 1. GitHub
@@ -71,7 +71,7 @@ Add these in **Settings → Environment Variables**, then **Redeploy**:
 | `EVUFLIX_REQUIRE_LOGIN` | `true` to require an account, omit for open browsing |
 
 Without Supabase values the site runs in open mode: no sign-in, no cloud
-profiles, everything else works. With them, `api/index.cjs` serves accounts,
+profiles, everything else works. With them, `api/index.js` serves accounts,
 cloud state, profiles, the saved catalogue, artwork and subtitle discovery.
 
 4. In Supabase **Authentication → URL Configuration**, set the Site URL to the
@@ -123,7 +123,7 @@ assets/js/                 catalogue, player, auth, profiles, subtitles
 assets/images/             welcome artwork and local images
 vendor/hls.min.js          committed HLS.js build (no CDN dependency)
 server.cjs                 local HTTP service and playback pipeline
-api/index.cjs              Vercel serverless API (accounts, catalogue, artwork)
+api/index.js               Vercel serverless API (accounts, catalogue, artwork)
 auth-service.cjs           legacy standalone auth (Google + SMTP)
 supabase-service.cjs       Supabase Auth, profiles, cloud state
 artwork-service.cjs        exact-identity artwork resolver
