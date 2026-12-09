@@ -1,0 +1,61 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["cdg1"],
+  "installCommand": "npm install --no-audit --no-fund --ignore-scripts",
+  "functions": {
+    "api/index.cjs": {
+      "maxDuration": 30,
+      "memory": 1024
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/assets/css/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
+    },
+    {
+      "source": "/assets/js/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
+    },
+    {
+      "source": "/assets/images/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/vendor/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/index.html",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+    }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/index.cjs" },
+    { "src": "/(.*)\\.cjs", "status": 404 },
+    { "src": "/(.*)\\.md", "status": 404 },
+    { "src": "/(.*)\\.sql", "status": 404 },
+    { "src": "/(.*)\\.ps1", "status": 404 },
+    { "src": "/(.*)\\.bat", "status": 404 },
+    { "src": "/(.*)\\.log", "status": 404 },
+    { "src": "/package.json", "status": 404 },
+    { "src": "/package-lock.json", "status": 404 },
+    { "src": "/.env", "status": 404 },
+    { "src": "/.env.example", "status": 404 },
+    { "src": "/.gitignore", "status": 404 },
+    { "src": "/.vercelignore", "status": 404 },
+    { "src": "/vercel.json", "status": 404 },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

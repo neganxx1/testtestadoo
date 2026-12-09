@@ -1,0 +1,10 @@
+node_modules/
+.nova-cache/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+AGENTS.md
+.DS_Store
+Thumbs.db

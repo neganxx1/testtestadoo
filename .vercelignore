@@ -1,0 +1,14 @@
+# Never upload local state, secrets or the bench sheet to the hosted deployment.
+.env
+.env.*
+!.env.example
+.nova-cache
+node_modules
+.vercel
+AGENTS.md
+tmp-server.log
+*.log
+tests
+tools
+supabase
+serve.bat
